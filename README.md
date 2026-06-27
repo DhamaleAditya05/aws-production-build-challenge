@@ -21,10 +21,15 @@
 ├── alb.tf
 ├── autoscaling.tf
 ├── monitoring.tf
+├── budget.tf
 ├── storage.tf
 ├── outputs.tf
 ├── README.md
+├── PRODUCTION_READINESS_NOTE.md
+├── diagrams
+│   └── architecture-diagram.png
 └── .gitignore
+
 ```
 
 ---
@@ -136,3 +141,27 @@ Estimated Total: ~$65–70/month
 Application traffic is distributed through the Application Load Balancer. The Auto Scaling Group maintains the minimum number of healthy instances and automatically replaces unhealthy instances.
 
 CloudWatch alarms monitor CPU utilization and EC2 status checks to improve operational visibility.
+
+---
+
+## Prerequisites
+
+Before deployment, configure AWS credentials locally.
+
+```bash
+aws configure
+```
+
+Required AWS services permissions:
+
+- EC2
+- VPC
+- IAM
+- Auto Scaling
+- CloudWatch
+- S3
+- Systems Manager
+- AWS Budgets
+
+---
+
